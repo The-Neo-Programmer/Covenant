@@ -1,0 +1,8 @@
+services:
+  covenant:
+    build: .
+    ports:
+      - "3031:3031"
+    env_file:
+      - path: .env
+        required: false

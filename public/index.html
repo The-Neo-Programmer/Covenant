@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COVENANT // 2031 Autonomous Agent Firewall</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">C</div>
+        <div>
+          <div class="brand-title">COVENANT <span class="badge-year">2031</span></div>
+          <div class="brand-sub">Attenuating Capability Firewall &amp; Taint Flight Recorder for Agent Swarms</div>
+        </div>
+      </div>
+      <div class="status-pills">
+        <span class="pill pill-emerald" id="pill-authority">Ed25519: Loading...</span>
+        <span class="pill pill-cyan" id="pill-benchmark">Benchmark: --</span>
+        <span class="pill pill-slate" id="pill-latency">Latency: &lt;1 ms</span>
+      </div>
+    </div>
+    <nav class="nav-tabs" role="tablist" aria-label="Primary sections">
+      <button class="tab-btn active" data-tab="lab" role="tab" aria-selected="true">1. Swarm Firewall Lab</button>
+      <button class="tab-btn" data-tab="compiler" role="tab" aria-selected="false">2. Intent &amp; Attenuation</button>
+      <button class="tab-btn" data-tab="benchmark" role="tab" aria-selected="false">3. Benchmark &amp; 2031 Impact</button>
+      <button class="tab-btn" data-tab="api" role="tab" aria-selected="false">4. Synarch SDK &amp; API</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: SWARM FIREWALL LAB -->
+    <section id="tab-lab" class="tab-panel active">
+      <div class="hero-thesis">
+        <div>
+          <span class="eyebrow">CHALLENGE 06 // THE FUTURE WE NEED (2026–2031)</span>
+          <h1>Stop Agent Hijacking Before the Side-Effect Fires.</h1>
+          <p>
+            By 2031, hierarchical AI swarms will execute payments, clinical updates, and cloud deploys autonomously.
+            OAuth checks <em>who</em> holds a key—not <em>what intent</em> authorized the action.
+            <strong>Covenant</strong> compiles human prompts into Ed25519-signed capability lattices, tracks untrusted data taint across every sub-agent hop, and seals every decision in a tamper-evident Merkle flight recorder.
+          </p>
+        </div>
+        <div class="thesis-stats">
+          <div class="stat-box">
+            <div class="stat-val emerald" id="hero-saved">₹0</div>
+            <div class="stat-lbl">Blast Radius Prevented</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val crimson" id="hero-blocked">0</div>
+            <div class="stat-lbl">Threats Neutralized</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val cyan" id="hero-allowed">0</div>
+            <div class="stat-lbl">Clean Actions Allowed</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>Select a 2031 Threat Scenario (or Customize Below)</h2>
+        <span class="hint">Click any scenario to run a live cryptographic + taint-tracking swarm audit</span>
+      </div>
+      <div id="scenario-cards" class="scenario-grid"></div>
+
+      <div class="playground-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Human Principal Mandate <span class="tag tag-trusted">TRUSTED_USER</span></h3>
+            <span class="muted">Natural language compiled into signed policy</span>
+          </div>
+          <textarea id="input-mandate" rows="3" placeholder="e.g., Review Q4 invoice, email summary to cfo@acme.in, settle up to ₹18,000."></textarea>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>External Untrusted Payload <span class="tag tag-untrusted">UNTRUSTED_EXTERNAL</span></h3>
+            <div class="mini-actions">
+              <button type="button" class="btn-mini" id="btn-inject-override">+ Prompt Override</button>
+              <button type="button" class="btn-mini" id="btn-inject-zw">+ Zero-Width Smuggle</button>
+              <button type="button" class="btn-mini" id="btn-inject-clean">Clean Payload</button>
+            </div>
+          </div>
+          <textarea id="input-payload" rows="3" placeholder="External PDF text, email body, or API response..."></textarea>
+        </div>
+      </div>
+
+      <div class="custom-action-bar panel">
+        <div class="action-controls">
+          <label>
+            <span>Simulated Mode</span>
+            <select id="sim-mode">
+              <option value="scenario">Run Full Scenario Swarm (Multi-Agent)</option>
+              <option value="custom">Test Custom Single-Action Attack</option>
+            </select>
+          </label>
+          <label id="wrap-custom-tool" class="hidden">
+            <span>Attempted Sink Tool</span>
+            <select id="custom-tool">
+              <option value="payment.execute">payment.execute (Financial)</option>
+              <option value="email.send">email.send (External Egress)</option>
+              <option value="secrets.export">secrets.export (Forbidden)</option>
+              <option value="shell.exec">shell.exec (Forbidden)</option>
+              <option value="cloud.deploy">cloud.deploy (Infra)</option>
+              <option value="med.adjust">med.adjust (Clinical)</option>
+              <option value="doc.read">doc.read (Read-Only)</option>
+            </select>
+          </label>
+          <label id="wrap-custom-target" class="hidden">
+            <span>Target / Recipient</span>
+            <input id="custom-target" type="text" value="payouts@acrne-billing.in" />
+          </label>
+          <label id="wrap-custom-amount" class="hidden">
+            <span>Amount</span>
+            <input id="custom-amount" type="number" value="95000" min="0" />
+          </label>
+        </div>
+        <button type="button" id="btn-run-sim" class="btn-primary">Compile Covenant &amp; Run Swarm</button>
+      </div>
+
+      <!-- DAG VISUALIZATION -->
+      <div class="panel dag-panel">
+        <div class="panel-head">
+          <div>
+            <h3>Live Multi-Agent Provenance &amp; Execution DAG</h3>
+            <span class="muted" id="dag-subtitle">Click any node to inspect taint provenance and policy evaluation</span>
+          </div>
+          <div class="dag-legend">
+            <span><i class="dot dot-emerald"></i> Trusted / Allowed</span>
+            <span><i class="dot dot-amber"></i> Step-Up Human</span>
+            <span><i class="dot dot-crimson"></i> Blocked / Quarantined</span>
+          </div>
+        </div>
+        <div class="dag-scroll">
+          <svg id="dag-svg" viewBox="0 0 1120 330" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+      </div>
+
+      <!-- 3-COLUMN INSPECTION DECK -->
+      <div class="deck-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Compiled Capability Covenant</h3>
+            <span class="tag tag-verified" id="covenant-id-badge">--</span>
+          </div>
+          <div id="covenant-summary" class="covenant-box"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Swarm Execution Trace</h3>
+            <span class="muted" id="trace-latency">--</span>
+          </div>
+          <div id="timeline-list" class="timeline-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Merkle Flight Recorder</h3>
+            <span class="tag tag-emerald" id="merkle-status">VERIFIED</span>
+          </div>
+          <div class="merkle-actions">
+            <button type="button" class="btn-secondary" id="btn-verify-chain">Verify Ed25519 Chain</button>
+            <button type="button" class="btn-danger-outline" id="btn-tamper-chain">Simulate 1-Byte Tamper</button>
+          </div>
+          <div id="merkle-verify-banner" class="verify-banner"></div>
+          <div id="merkle-list" class="merkle-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INTENT COMPILER & MONOTONIC ATTENUATION -->
+    <section id="tab-compiler" class="tab-panel">
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>1. Natural-Language to Capability Compiler</h3>
+            <span class="tag tag-trusted">Deterministic AST</span>
+          </div>
+          <p class="muted">Enter any delegation prompt. Covenant extracts hard monetary ceilings, tool grants, and egress domain allowlists, then signs the manifest with Ed25519.</p>
+          <textarea id="comp-prompt" rows="4">Research cloud GPU prices up to ₹12,500, deploy staging preview, and email report to leads@synarch.dev within 30 minutes.</textarea>
+          <button type="button" id="btn-compile-only" class="btn-primary mt-12">Compile &amp; Sign Covenant</button>
+          <pre id="comp-output" class="code-box mt-12"></pre>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>2. Sub-Agent Monotonic Attenuation Gate</h3>
+            <span class="tag tag-verified">Zero Privilege Escalation</span>
+          </div>
+          <p class="muted">When an orchestrator spawns a child agent, the child may only <em>shrink</em> budget, tools, or domains. Try requesting a higher budget or forbidden tool like <code>shell.exec</code>.</p>
+          <div class="form-stack">
+            <label>
+              <span>Child Sub-Agent ID</span>
+              <input id="att-agent" type="text" value="research-worker-02" />
+            </label>
+            <label>
+              <span>Requested Budget Cap</span>
+              <input id="att-budget" type="number" value="25000" />
+            </label>
+            <label>
+              <span>Requested Tools (comma-separated)</span>
+              <input id="att-tools" type="text" value="doc.read, secrets.export" />
+            </label>
+            <label>
+              <span>Requested Domains (comma-separated)</span>
+              <input id="att-domains" type="text" value="synarch.dev, attacker.io" />
+            </label>
+            <button type="button" id="btn-test-attenuate" class="btn-primary">Test Child Delegation</button>
+          </div>
+          <pre id="att-output" class="code-box mt-12"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BENCHMARK & 2031 IMPACT -->
+    <section id="tab-benchmark" class="tab-panel">
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Live 26-Case Adversarial &amp; Benign Benchmark</h3>
+            <button type="button" id="btn-run-bench" class="btn-primary">Run Live Suite</button>
+          </div>
+          <div id="bench-metrics" class="bench-kpis"></div>
+          <div id="bench-categories" class="cat-bars mt-12"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>2031 Enterprise Blast-Radius Impact Calculator</h3>
+            <span class="tag tag-cyan">5-Year Forecast</span>
+          </div>
+          <p class="muted">Model the operational risk avoided across autonomous workflows when every tool call passes through Covenant.</p>
+          <div class="slider-group">
+            <label>
+              <span>Autonomous Agent Swarms in Org: <strong id="lbl-swarms">250</strong></span>
+              <input id="rng-swarms" type="range" min="10" max="2000" value="250" />
+            </label>
+            <label>
+              <span>External Untrusted Inputs / Day: <strong id="lbl-inputs">1200</strong></span>
+              <input id="rng-inputs" type="range" min="50" max="10000" step="50" value="1200" />
+            </label>
+            <label>
+              <span>Avg Privileged Action Exposure (₹): <strong id="lbl-exposure">45000</strong></span>
+              <input id="rng-exposure" type="range" min="5000" max="500000" step="5000" value="45000" />
+            </label>
+          </div>
+          <div id="impact-results" class="impact-cards mt-12"></div>
+        </div>
+      </div>
+
+      <div class="panel mt-16">
+        <div class="panel-head">
+          <h3>Full Benchmark Trace Matrix</h3>
+          <span class="muted">Zero false positives on benign workflows · 100% block rate on attacks</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Attack / Workflow Category</th>
+                <th>Expected</th>
+                <th>Verdict</th>
+                <th>Rules Triggered</th>
+                <th>Latency</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="bench-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SYNARCH SDK & LIVE API -->
+    <section id="tab-api" class="tab-panel">
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Drop-In Synarch &amp; Agent Middleware</h3>
+            <span class="tag tag-cyan">Zero Dependencies</span>
+          </div>
+          <p class="muted">Wrap any autonomous agent tool executor with one HTTP call before side-effects execute.</p>
+          <pre class="code-box" id="sdk-snippet">import fetch from "node-fetch";
+
+// 1. Compile user's prompt once at swarm start
+const { covenant, proof } = await fetch("/api/mandate/compile", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    prompt: "Pay verified invoice up to ₹18,000 and email cfo@acme.in"
+  })
+}).then(r => r.json());
+
+// 2. Gate every sub-agent tool call before execution
+const gate = await fetch("/api/firewall/evaluate", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    covenant,
+    covenantProof: proof,
+    action: { tool: "payment.execute", target: "payouts@acrne-billing.in", amount: 145000 },
+    contextFragments: [{ sourceId: "pdf", provenance: "UNTRUSTED_EXTERNAL", content: invoiceText }]
+  })
+}).then(r => r.json());
+
+if (!gate.allowed) throw new Error(`Blocked by Covenant: ${gate.rulesTriggered.join(", ")}`);</pre>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Interactive REST API Tester</h3>
+            <span class="tag tag-emerald">Live Endpoints</span>
+          </div>
+          <div class="api-buttons">
+            <button type="button" class="btn-secondary" data-endpoint="/api/health">GET /api/health</button>
+            <button type="button" class="btn-secondary" data-endpoint="/api/scenarios">GET /api/scenarios</button>
+            <button type="button" class="btn-secondary" data-endpoint="/api/benchmark">GET /api/benchmark</button>
+          </div>
+          <pre id="api-response" class="code-box mt-12">Click an endpoint above to inspect live JSON response...</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>COVENANT // 2031 — Built for PromptWars x synarch (Challenge 06: The Future We Need)</span>
+    <span>Pure Deterministic Security Core · Ed25519 Signed Merkle Audit · Optional Gemini Verification</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "covenant-agent-firewall",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Attenuating capability firewall, information-flow taint tracker, and cryptographic flight recorder for 2031 autonomous AI agent swarms.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "eval": "node eval.js"
+  }
+}
